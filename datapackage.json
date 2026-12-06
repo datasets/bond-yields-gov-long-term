@@ -1,4 +1,5 @@
 {
+  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
   "description": "Long-term government bond yields (10-year) over time. Data is sourced from various financial institutions and presented in a normalized format.",
   "keywords": [
     "Government Bonds",
