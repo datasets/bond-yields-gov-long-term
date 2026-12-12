@@ -1,6 +1,10 @@
 {
-  "upkeep": {"mode": "living", "refresh": "monthly", "workflow": ".github/workflows/actions.yml"},
-  "description": "Long-term government bond yields (10-year) over time. Data is sourced from various financial institutions and presented in a normalized format.",
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/actions.yml"
+  },
+  "description": "The 10-year US Treasury yield, as a monthly average, from April 1953 to the latest month. It was around 2.8% in 1953, peaked above 15% in 1981, fell below 1% in 2020 and climbed back to around 5% by 2026.",
   "keywords": [
     "Government Bonds",
     "10-year Yield",
@@ -8,7 +12,6 @@
     "Interest Rates",
     "Time Series"
   ],
-  "last_updated": "2025-02-28",
   "licenses": [
     {
       "name": "ODC-PDDL-1.0",
@@ -38,6 +41,11 @@
     }
   ],
   "title": "Long Term Government Bond Yields (10y)",
-  "version": "2025",
-  "collection": "financial-data"
+  "collection": "financial-data",
+  "sources": [
+    {
+      "title": "Federal Reserve Board, H.15 Selected Interest Rates, via FRED (series GS10)",
+      "path": "https://fred.stlouisfed.org/series/GS10"
+    }
+  ]
 }
