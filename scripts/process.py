@@ -7,6 +7,7 @@ twice. A failed or malformed download raises, leaving the committed file as is.
 """
 import csv
 import io
+import math
 import os
 import re
 
@@ -25,11 +26,11 @@ def main():
 
     data = []
     for date, value in rows[1:]:
-        if value in ("", "."):  # FRED marks a missing month with "."
-            continue
         if not re.fullmatch(r"\d{4}-\d{2}-01", date):
             raise ValueError(f"unexpected date from FRED: {date!r}")
-        float(value)  # raises on a non-numeric yield
+        # GS10 has no gaps; FRED's "." (missing), text, NaN or inf all stop the run
+        if not math.isfinite(float(value)):
+            raise ValueError(f"non-finite yield for {date}: {value!r}")
         data.append([date[:7], value])
     if len(data) < 800 or data[0][0] != "1953-04":
         raise ValueError(f"only {len(data)} months from FRED, starting {data[:1]}")
@@ -38,6 +39,11 @@ def main():
         expected = f"{y + m // 12}-{m % 12 + 1:02d}"
         if b != expected:
             raise ValueError(f"months not consecutive: {a} then {b}")
+
+    with open(OUT, newline="") as f:
+        previous = sum(1 for _ in f) - 1
+    if len(data) < previous:
+        raise ValueError(f"FRED returned {len(data)} months, fewer than the {previous} already published")
 
     tmp = OUT + ".tmp"
     with open(tmp, "w", newline="") as f:
