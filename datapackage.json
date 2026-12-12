@@ -47,5 +47,53 @@
       "title": "Federal Reserve Board, H.15 Selected Interest Rates, via FRED (series GS10)",
       "path": "https://fred.stlouisfed.org/series/GS10"
     }
+  ],
+  "views": [
+    {
+      "name": "us-10y-yield",
+      "title": "The 10-year Treasury yield peaked at 15% in 1981 and is back near 5%",
+      "resources": [
+        "us-treasury-10y-yields"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 300,
+        "mark": {
+          "type": "line",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "Date",
+            "type": "temporal",
+            "title": "Year",
+            "axis": {
+              "format": "%Y"
+            }
+          },
+          "y": {
+            "field": "Yield",
+            "type": "quantitative",
+            "title": "Yield (%)"
+          },
+          "tooltip": [
+            {
+              "field": "Date",
+              "type": "temporal",
+              "format": "%b %Y",
+              "title": "Month"
+            },
+            {
+              "field": "Yield",
+              "type": "quantitative",
+              "format": ".2f",
+              "title": "Yield (%)"
+            }
+          ]
+        }
+      }
+    }
   ]
 }
