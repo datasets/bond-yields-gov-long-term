@@ -49,8 +49,8 @@
   "collection": "financial-data",
   "sources": [
     {
-      "title": "Federal Reserve Board, H.15 Selected Interest Rates, via FRED (series GS10)",
-      "path": "https://fred.stlouisfed.org/series/GS10"
+      "title": "Federal Reserve Board, H.15 Selected Interest Rates (series H15/H15/RIFLGFCY10_N.M; FRED GS10)",
+      "path": "https://www.federalreserve.gov/releases/h15/"
     }
   ],
   "views": [

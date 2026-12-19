@@ -8,7 +8,7 @@ The yield peaked at 15.3% in September 1981 and hit its low of 0.6% in July 2020
 
 ## Data
 
-`data/us-10y.csv` has one row per month: `Date` (year and month) and `Yield` (percent). It is the Federal Reserve's monthly average of the daily 10-year constant-maturity yield (H.15), published on FRED as [GS10](https://fred.stlouisfed.org/series/GS10).
+`data/us-10y.csv` has one row per month: `Date` (year and month) and `Yield` (percent). It is the Federal Reserve's monthly average of the daily 10-year constant-maturity yield (H.15), series RIFLGFCY10_N.M in the Fed's [Data Download Program](https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H15) (the same numbers FRED publishes as [GS10](https://fred.stlouisfed.org/series/GS10)).
 
 ## Preparation
 
@@ -21,7 +21,7 @@ The script fetches the whole series and rewrites the file. A GitHub Actions work
 
 ## Source and licence
 
-Source: Federal Reserve Board, H.15, via FRED (GS10). Licensed under the [Public Domain Dedication and License][pddl] (assuming either no rights or public domain license in source data).
+Source: Federal Reserve Board, [H.15 Selected Interest Rates](https://www.federalreserve.gov/releases/h15/). Licensed under the [Public Domain Dedication and License][pddl] (assuming either no rights or public domain license in source data).
 
 [pddl]: http://opendatacommons.org/licenses/pddl/1.0/
 
