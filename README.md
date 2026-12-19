@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/bond-yields-gov-long-term"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-The 10-year US Treasury yield, as a monthly average, from April 1953 to the latest month. It was around 2.8% in 1953, peaked above 15% in 1981, fell below 1% in 2020 and climbed back to around 5% by 2026.
+The 10-year US Treasury yield peaked above 15% in 1981, fell below 1% in 2020 and climbed back to around 5% by 2026; it was around 2.8% when the series starts in 1953. Monthly average yield from April 1953 to the latest month, from the Federal Reserve via FRED.
 
 ## What stands out
 
