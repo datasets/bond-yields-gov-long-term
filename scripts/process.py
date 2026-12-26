@@ -1,6 +1,6 @@
 """Rebuild data/us-10y.csv from the Federal Reserve's H.15 monthly 10-year yield.
 
-Series H15/H15/RIFLGFCY10_N.M from the Fed's Data Download Program: the monthly
+Series H15/H15/RIFLGFCY10_N.M from the XML file on the Fed's H.15 release page: the monthly
 average of the 10-year US Treasury constant-maturity yield, from April 1953
 (the same numbers FRED publishes as GS10; FRED's CSV now refuses scripts). The whole series is fetched
 and rewritten on every run, so revisions are picked up and nothing is appended
@@ -11,29 +11,37 @@ import io
 import math
 import os
 import re
+import xml.etree.ElementTree as ET
+import zipfile
 
 import requests
 
-URL = (
-    "https://www.federalreserve.gov/datadownload/Output.aspx?rel=H15"
-    "&series=0809abf197c17f1ff0b2180fe7015cc3&lastobs=&from=&to="
-    "&filetype=csv&label=include&layout=seriescolumn"
-)
+URL = "https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip"
 SERIES = "RIFLGFCY10_N.M"
 HEADERS = {"User-Agent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)"}
 OUT = "data/us-10y.csv"
 
 
-def main():
-    response = requests.get(URL, headers=HEADERS, timeout=60)
+def fed_series(name):
+    """One H.15 series as [(YYYY-MM, value)], from the XML zip on the Fed's release page.
+    (The Fed retires the old Data Download Program links on 31 March 2027.)"""
+    response = requests.get(URL, headers=HEADERS, timeout=120)
     response.raise_for_status()
-    rows = list(csv.reader(io.StringIO(response.content.decode("utf-8-sig"))))
-    # Five label rows, then the "Time Period" header row
-    if len(rows) < 7 or rows[5] != ["Time Period", SERIES]:
-        raise ValueError(f"unexpected header from the Fed: {rows[5:6]}")
+    z = zipfile.ZipFile(io.BytesIO(response.content))
+    rows = []
+    for _, e in ET.iterparse(z.open("H15_data.xml")):
+        if e.tag.endswith("}Series"):
+            if e.get("SERIES_NAME") == name:
+                rows = [(o.get("TIME_PERIOD")[:7], "ND" if o.get("OBS_STATUS") == "ND" else o.get("OBS_VALUE")) for o in e if o.tag.endswith("}Obs")]
+            e.clear()
+    if not rows:
+        raise ValueError(f"series {name} not in the Fed's file")
+    return rows
 
+
+def main():
     data = []
-    for date, value in rows[6:]:
+    for date, value in fed_series(SERIES):
         if not re.fullmatch(r"\d{4}-\d{2}", date):
             raise ValueError(f"unexpected date from the Fed: {date!r}")
         # The series has no gaps; "ND" (no data), text, NaN or inf all stop the run
