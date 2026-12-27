@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/bond-yields-gov-long-term"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-In October 2026 the US government paid more to borrow for ten years than in any month since 2002. Monthly average yield from April 1953 to the latest month, from the Federal Reserve via FRED.
+Borrowing for ten years cost the US government eight times as much in October 2026 as in July 2020. Monthly average yield from April 1953 to the latest month, from the Federal Reserve via FRED.
 
 ## What stands out
 
